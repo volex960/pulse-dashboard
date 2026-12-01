@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse · revenue and retention dashboard</title>
+<meta name="description" content="A dependency-free analytics dashboard with hand-drawn SVG charts, a filterable customer table and CSV export.">
+<link rel="stylesheet" href="/app.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <strong>Pulse</strong>
+      <span class="muted small">Revenue and retention</span>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="segmented" role="group" aria-label="Date range">
+      <button data-days="7">7d</button>
+      <button data-days="30" class="active">30d</button>
+      <button data-days="90">90d</button>
+    </div>
+    <span class="asof muted small" id="as-of"></span>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis" aria-live="polite"></section>
+
+  <section class="grid two">
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Revenue</h2>
+        <span class="muted small" id="revenue-total"></span>
+      </div>
+      <div id="revenue-chart"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h2>Revenue by channel</h2></div>
+      <div id="channel-chart"></div>
+    </article>
+  </section>
+
+  <section class="grid two">
+    <article class="panel">
+      <div class="panel-head"><h2>Plan mix</h2><span class="muted small">active customers</span></div>
+      <div class="donut-wrap">
+        <div id="plan-donut"></div>
+        <ul class="legend" id="plan-legend"></ul>
+      </div>
+    </article>
+    <article class="panel">
+      <div class="panel-head"><h2>Retention</h2></div>
+      <dl class="facts" id="retention"></dl>
+    </article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Customers</h2>
+      <div class="table-tools">
+        <input type="search" id="search" placeholder="Search name, company, country" aria-label="Search customers">
+        <select id="status" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="trialing">Trialing</option>
+          <option value="past_due">Past due</option>
+          <option value="churned">Churned</option>
+        </select>
+        <select id="plan" aria-label="Filter by plan">
+          <option value="all">All plans</option>
+          <option value="Starter">Starter</option>
+          <option value="Growth">Growth</option>
+          <option value="Scale">Scale</option>
+        </select>
+        <button id="export" class="ghost">Export CSV</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="customers">
+        <thead>
+          <tr>
+            <th><button data-sort="company">Company</button></th>
+            <th><button data-sort="plan">Plan</button></th>
+            <th><button data-sort="status">Status</button></th>
+            <th><button data-sort="mrr" class="sorted">MRR</button></th>
+            <th><button data-sort="country">Country</button></th>
+            <th><button data-sort="signedUp">Signed up</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <footer class="pager">
+      <span class="muted small" id="table-summary"></span>
+      <div class="pager-buttons">
+        <button id="prev" class="ghost">Previous</button>
+        <span class="muted small" id="page-label"></span>
+        <button id="next" class="ghost">Next</button>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

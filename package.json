@@ -1,0 +1,15 @@
+{
+  "name": "pulse-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A dependency-free analytics dashboard: hand-drawn SVG charts, a sortable filterable table, CSV export and a small JSON API.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "data": "node scripts/generate-data.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": ["dashboard", "analytics", "svg-charts", "vanilla-js", "zero-dependencies"],
+  "license": "MIT"
+}
